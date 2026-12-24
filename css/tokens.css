@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Design Tokens — Editorial Growth Agency System
+   Sabina Akter Sumi | Performance Marketing & AI Automation
+   ========================================================================== */
+
+@layer reset, tokens, base, layout, components, sections, utilities;
+
+@layer tokens {
+  :root {
+    /* Palette: Warm Ivory Light Theme */
+    --bg: #FAF8F4;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F2EFE9;
+    --bg-inset: #EAE5DC;
+
+    --ink: #121716;
+    --ink-secondary: #3D4A47;
+    --ink-muted: #5C6B67;
+    --ink-inverse: #FAF8F4;
+
+    /* Primary Brand: Deep Forest Emerald */
+    --brand: #0F766E;
+    --brand-hover: #0D615B;
+    --brand-deep: #0B3B38;
+    --brand-soft: #E0F2F0;
+    --brand-softer: #F0FAF8;
+    --brand-ink: #FFFFFF;
+
+    /* Accent: Burnished Gold / Amber */
+    --accent: #C26E0A;
+    --accent-bright: #F59E0B;
+    --accent-soft: #FEF3C7;
+    --accent-ink: #291802;
+
+    /* Semantic Colors */
+    --success: #059669;
+    --success-soft: #D1FAE5;
+    --wa: #16A34A;
+    --wa-hover: #15803D;
+    --fb: #1877F2;
+    --yt: #DC2626;
+
+    /* Borders & Lines */
+    --border: rgba(18, 23, 22, 0.11);
+    --border-strong: rgba(18, 23, 22, 0.2);
+    --border-brand: rgba(15, 118, 110, 0.32);
+
+    /* Glass & Surfaces */
+    --glass: rgba(250, 248, 244, 0.84);
+    --glass-card: rgba(255, 255, 255, 0.78);
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(12, 24, 22, 0.05);
+    --shadow-sm: 0 4px 12px rgba(12, 24, 22, 0.06), 0 1px 3px rgba(12, 24, 22, 0.04);
+    --shadow-md: 0 14px 34px rgba(12, 24, 22, 0.08), 0 3px 10px rgba(12, 24, 22, 0.04);
+    --shadow-lg: 0 28px 64px rgba(12, 24, 22, 0.13), 0 8px 20px rgba(12, 24, 22, 0.06);
+    --shadow-brand: 0 14px 32px rgba(15, 118, 110, 0.28), 0 3px 8px rgba(15, 118, 110, 0.18);
+
+    /* Typography */
+    --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, "Hind Siliguri", serif;
+    --font-bn: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Fluid Type Scale */
+    --text-xs: clamp(0.76rem, 0.74rem + 0.1vw, 0.82rem);
+    --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+    --text-base: clamp(0.98rem, 0.95rem + 0.15vw, 1.05rem);
+    --text-lg: clamp(1.1rem, 1.04rem + 0.28vw, 1.25rem);
+    --text-xl: clamp(1.32rem, 1.2rem + 0.55vw, 1.65rem);
+    --text-2xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.65rem);
+    --text-3xl: clamp(2.35rem, 1.55rem + 3.4vw, 4.15rem);
+
+    /* Spacing & Radii */
+    --container-max: 1220px;
+    --gutter: clamp(18px, 4vw, 40px);
+    --section-y: clamp(64px, 8vw, 112px);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 9999px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-fast: 160ms;
+    --dur-mid: 280ms;
+    --dur-slow: 640ms;
+
+    /* Z-Index Scale */
+    --z-base: 1;
+    --z-sticky: 40;
+    --z-header: 60;
+    --z-drawer: 80;
+    --z-float: 70;
+    --z-toast: 100;
+    --z-progress: 120;
+  }
+
+  /* Deep Obsidian Emerald Dark Theme */
+  :root[data-theme="dark"] {
+    --bg: #080E0E;
+    --bg-elevated: #0F1918;
+    --bg-subtle: #142220;
+    --bg-inset: #1A2C2A;
+
+    --ink: #F2F7F5;
+    --ink-secondary: #C2D4CF;
+    --ink-muted: #8FA8A2;
+    --ink-inverse: #080E0E;
+
+    --brand: #2DD4BF;
+    --brand-hover: #5EEAD4;
+    --brand-deep: #042F2E;
+    --brand-soft: rgba(45, 212, 191, 0.14);
+    --brand-softer: rgba(45, 212, 191, 0.08);
+    --brand-ink: #04201E;
+
+    --accent: #FBBF24;
+    --accent-bright: #FCD34D;
+    --accent-soft: rgba(251, 191, 36, 0.14);
+    --accent-ink: #1F1202;
+
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.15);
+
+    --border: rgba(242, 247, 245, 0.11);
+    --border-strong: rgba(242, 247, 245, 0.22);
+    --border-brand: rgba(45, 212, 191, 0.35);
+
+    --glass: rgba(8, 14, 14, 0.84);
+    --glass-card: rgba(15, 25, 24, 0.82);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.62);
+    --shadow-brand: 0 14px 36px rgba(45, 212, 191, 0.2);
+  }
+}

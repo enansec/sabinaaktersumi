@@ -1,0 +1,17 @@
+{
+  "name": "Sabina Akter Sumi — Digital Marketer & AI Automation",
+  "short_name": "Sumi Akter",
+  "description": "Performance Digital Marketing (Meta Ads, Google Ads, SEO, Page Growth, BIN 15% VAT Verification) & n8n AI Automation by Sabina Akter Sumi.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
