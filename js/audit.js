@@ -45,8 +45,10 @@ export function initAuditStudio() {
     const lang = getLang();
     const name = val(fields.name);
     const business = val(fields.business);
-    const service = fields.service.value;
-    const budget = fields.budget.value;
+    const serviceOpt = fields.service.options[fields.service.selectedIndex];
+    const budgetOpt = fields.budget.options[fields.budget.selectedIndex];
+    const service = lang === "bn" ? (serviceOpt?.textContent || fields.service.value) : fields.service.value;
+    const budget = lang === "bn" ? (budgetOpt?.textContent || fields.budget.value) : fields.budget.value;
     const link = val(fields.link);
     const goal = val(fields.goal);
 

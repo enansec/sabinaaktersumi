@@ -330,13 +330,14 @@
     border: 1px solid var(--border);
     background: var(--bg-subtle);
     user-select: none;
+    touch-action: pan-y;
     --pos: 52%;
   }
 
   .ba-compare__base {
     width: 100%;
     display: block;
-    aspect-ratio: 700 / 210;
+    aspect-ratio: 700 / 190;
     object-fit: cover;
   }
 
@@ -407,6 +408,25 @@
     opacity: 0;
     cursor: ew-resize;
     z-index: 5;
+  }
+
+  .ba-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .ba-legend__before {
+    color: var(--ink-muted);
+  }
+
+  .ba-legend__after {
+    color: var(--brand);
   }
 
   /* Lightbox Dialog */

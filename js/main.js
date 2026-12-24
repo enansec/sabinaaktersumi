@@ -44,8 +44,25 @@ function initNavigation() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer?.classList.contains("is-open")) {
+    if (!drawer?.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
       setDrawerOpen(false);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = Array.from(
+        drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -179,10 +196,11 @@ function initMicroInteractions() {
               const finalText = decimals
                 ? target.toFixed(decimals)
                 : target.toLocaleString("en-US");
-              const enFinal = `${prefix}${finalText}${suffix}`;
+              const enFinal = el.getAttribute("data-en") || `${prefix}${finalText}${suffix}`;
+              const bnFinal = el.getAttribute("data-bn") || toLocaleDigits(enFinal, "bn");
               el.setAttribute("data-en", enFinal);
-              el.setAttribute("data-bn", toLocaleDigits(enFinal, "bn"));
-              el.textContent = getLang() === "bn" ? toLocaleDigits(enFinal, "bn") : enFinal;
+              el.setAttribute("data-bn", bnFinal);
+              el.textContent = getLang() === "bn" ? bnFinal : enFinal;
             }
           }
           requestAnimationFrame(tick);
