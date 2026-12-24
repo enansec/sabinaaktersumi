@@ -70,6 +70,21 @@ function initNavigation() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  // Auto-suppress floating WhatsApp pill when Audit Studio is visible (avoids button overlap)
+  const auditSection = document.getElementById("audit");
+  const fabWa = document.querySelector(".fab-wa");
+  if (auditSection && fabWa && "IntersectionObserver" in window) {
+    const waObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          fabWa.classList.toggle("is-suppressed", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    waObserver.observe(auditSection);
+  }
+
   // ScrollSpy Active Navigation Highlight
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   if ("IntersectionObserver" in window && sections.length) {
